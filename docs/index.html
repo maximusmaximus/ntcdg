@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NTCDG — Novel Tarot Card Deck Generator · Showcase &amp; Documentation</title>
+  <meta name="description" content="Create one-of-a-kind 78-card tarot decks with your own symbols, Venice.ai art & meanings, duplex-registered print PDFs, and per-card QR pages made to be given away.">
+  <meta property="og:title" content="NTCDG — Novel Tarot Card Deck Generator">
+  <meta property="og:description" content="Bespoke 78-card tarot decks with artist symbol layering, duplex-registered print sheets, and permanent per-card QR pages.">
+  <meta property="og:image" content="https://maximusmaximus.github.io/ntcdg/assets/screenshots/02-deck-studio.png">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top">
+      <img src="assets/logo.svg" alt="" width="28" height="28">
+      <span>NTCDG</span>
+    </a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="#philosophy">Philosophy</a>
+      <a href="#screenshots">Screenshots</a>
+      <a href="#duplex">Duplex &amp; QR</a>
+      <a href="#examples">Examples of Use</a>
+      <a href="#mcp">MCP Server</a>
+      <a href="https://decks.grok.me" target="_blank" rel="noopener">Live App (decks.grok.me) ↗</a>
+      <a href="https://github.com/maximusmaximus/ntcdg" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Novel Tarot Card Deck Generator</p>
+        <h1>Make a tarot deck that exists nowhere else — <span class="gold">and give it away.</span></h1>
+        <p class="lead">
+          NTCDG turns an artist's vision and hand-drawn symbols into a complete 78-card tarot deck:
+          cohesive artwork via Venice.ai, upright and reversed meanings, CMYK duplex-registered print sheets
+          at true 2.75″ × 4.75″ tarot dimensions, and a permanent QR code on every card back.
+        </p>
+        <div class="pill-row">
+          <span class="pill">78 Canonical Cards</span>
+          <span class="pill">Two-Pass Artist Symbol Layering</span>
+          <span class="pill">2.75″ × 4.75″ Duplex CMYK PDFs</span>
+          <span class="pill">Per-Card QR Viewer</span>
+          <span class="pill">FastAPI Web Studio + MCP Workbench + Textual TUI</span>
+        </div>
+        <div class="btn-row">
+          <a class="btn" href="https://github.com/maximusmaximus/ntcdg" target="_blank" rel="noopener">View on GitHub</a>
+          <a class="btn ghost" href="https://decks.grok.me" target="_blank" rel="noopener">Open decks.grok.me ↗</a>
+          <a class="btn ghost" href="#examples">Jump to Examples</a>
+        </div>
+      </div>
+      <div class="hero-frame">
+        <img src="assets/screenshots/02-deck-studio.png" alt="NTCDG Deck Studio showing framed celestial tarot cards and card back" width="1360" height="1060">
+      </div>
+    </section>
+
+    <section id="philosophy" class="quote-callout">
+      <blockquote>“Each card is created for, and handed to, one particular person. Its energy is just for them.”</blockquote>
+      <p>
+        An NTCDG deck is not a fortune-telling kit kept on a shelf — it is made to be given away card by card.
+        When someone scans the small QR code printed on the reverse of their card, their phone opens that card's
+        private page (<code>https://decks.grok.me/c/&lt;deck-slug&gt;/&lt;card-slug&gt;</code>) with its artwork,
+        woven symbols, and upright &amp; reversed meanings. They can swipe through the rest of the deck or scan a friend's card.
+      </p>
+    </section>
+
+    <section class="block">
+      <div class="section-head">
+        <p class="eyebrow">Architecture</p>
+        <h2>Four interfaces, one shared engine</h2>
+        <p>Use NTCDG from the multi-user web studio, an AI agent via Model Context Protocol (MCP), the command line, or the interactive terminal UI.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <h3>Two-Pass Artist Symbol Mode</h3>
+          <p>Draw a handful of traditional tarot motifs yourself. NTCDG matches them to Rider–Waite–Smith archetypes, fills missing symbols in your style, and layers your artwork into cards via Venice <code>/image/multi-edit</code>.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Transparent MCP Workbench</h3>
+          <p>Every MCP tool renders an auto-generated web form showing the exact JSON <strong>Input</strong> sent and <strong>Output</strong> returned, with live Server-Sent Events progress and cooperative job cancellation.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Precision Duplex Print PDFs</h3>
+          <p>True 2.75″ × 4.75″ tarot trim inside 3.0″ × 5.0″ bleed, CMYK output, sub-millimeter crop marks, waste-area <code>#slot</code> pairing checks, and a 2-page printer drift calibration sheet.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Encrypted Multi-User Studio</h3>
+          <p>Per-artist profiles with scrypt auth, Fernet-encrypted Venice API keys (never shared across users), EXIF-stripped uploads, and immutable baked QR slugs.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="screenshots" class="block">
+      <div class="section-head">
+        <p class="eyebrow">Visual Tour</p>
+        <h2>Screenshots</h2>
+        <p>Captured directly from the live NTCDG Web App, ReportLab duplex PDF engine, mobile QR card viewer, and Textual TUI.</p>
+      </div>
+
+      <div class="gallery-stack">
+        <article class="shot-card">
+          <div class="shot-meta">
+            <span class="shot-tag">1 · Web Studio Landing</span>
+            <h3>Landing Page &amp; Gift-Giving Philosophy</h3>
+            <p>Introduces the 4-stage workflow — dream a vibe, bring your own symbols, watch every prompt &amp; card appear transparently, and print duplex sheets to give away.</p>
+          </div>
+          <div class="shot-img-wrap">
+            <img src="assets/screenshots/01-landing-hero.png" alt="NTCDG Web App landing page" loading="lazy">
+          </div>
+        </article>
+
+        <div class="shot-grid-2">
+          <article class="shot-card">
+            <div class="shot-meta">
+              <span class="shot-tag">2 · Guided Creation</span>
+              <h3>5-Step New Deck &amp; Artist Symbol Wizard</h3>
+              <p>Syncs the deck name across planning, cost estimation, artist symbol uploads (<code>upload:&lt;id&gt;</code>), style previews, and background generation.</p>
+            </div>
+            <div class="shot-img-wrap">
+              <img src="assets/screenshots/03-new-deck-wizard.png" alt="NTCDG New Deck Wizard with uploaded artist symbols" loading="lazy">
+            </div>
+          </article>
+
+          <article class="shot-card">
+            <div class="shot-meta">
+              <span class="shot-tag">3 · Full Transparency</span>
+              <h3>Interactive MCP Workbench (Live Input &amp; Output)</h3>
+              <p>Every MCP tool is exposed on the web with real-time JSON inputs, structured outputs, file previews, and SSE background job logs.</p>
+            </div>
+            <div class="shot-img-wrap">
+              <img src="assets/screenshots/04-mcp-workbench.png" alt="NTCDG MCP Workbench showing live JSON input and output" loading="lazy">
+            </div>
+          </article>
+        </div>
+
+        <article id="duplex" class="shot-card">
+          <div class="shot-meta">
+            <span class="shot-tag">4 · Print &amp; Share Studio</span>
+            <h3>Printer Calibration, Finalized PDFs &amp; Per-Card Vector QR Grid</h3>
+            <p>Generates interleaved duplex PDFs, separate front/back press PDFs, a card-sized companion booklet, and permanent QR links rooted at <code>https://decks.grok.me</code>.</p>
+          </div>
+          <div class="shot-img-wrap">
+            <img src="assets/screenshots/05-duplex-print-qr.png" alt="NTCDG Print and Share studio with QR code grid" loading="lazy">
+          </div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-meta">
+            <span class="shot-tag">5 · Physical Registration Proof</span>
+            <h3>Duplex Sheet Pair — Obverse Fronts &amp; Mirrored QR Reverse</h3>
+            <p>Rendered from one shared slot plan: Page 1 prints framed 2.75″ × 4.75″ cards with 0.125″ bleed and precision crop marks; Page 2 mirrors columns horizontally for <code>long_edge</code> duplex so every card's custom QR code lands directly behind its own front.</p>
+          </div>
+          <div class="shot-img-wrap">
+            <img src="assets/screenshots/06-duplex-sheet-pair.png" alt="Side-by-side duplex front and mirrored QR back PDF pages" loading="lazy">
+          </div>
+        </article>
+
+        <article class="shot-card split-mobile">
+          <div class="shot-img-wrap">
+            <img src="assets/screenshots/07-mobile-qr-viewer.png" alt="Mobile QR public card viewer showing The Starlight Wanderer" loading="lazy">
+          </div>
+          <div class="shot-meta">
+            <span class="shot-tag">6 · Recipient Experience</span>
+            <h3>Mobile QR Card Viewer</h3>
+            <p>
+              Scanning the QR code on the back of a gifted card opens a clean, distraction-free mobile reading view:
+              full framed artwork, canonical &amp; custom titles, arcana chips, Upright and Reversed meanings,
+              symbolic motifs, touch-swipe navigation across the deck, and an in-browser camera scanner to scan another card.
+            </p>
+            <p style="margin-top:.8rem">
+              Supports both path mode (<code>https://decks.grok.me/c/&lt;deck-slug&gt;/&lt;card-slug&gt;</code>)
+              and wildcard subdomain mode (<code>https://&lt;deck-slug&gt;.decks.grok.me/c/&lt;card-slug&gt;</code>).
+            </p>
+          </div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-meta">
+            <span class="shot-tag">7 · Terminal Interface</span>
+            <h3>Textual Terminal UI (<code>ntcdg-tui</code>)</h3>
+            <p>Browse decks, filter cards, edit titles with instant raw-sidecar frame recomposition, and run non-blocking background regenerations straight from your terminal.</p>
+          </div>
+          <div class="shot-img-wrap">
+            <img src="assets/screenshots/08-terminal-tui.svg" alt="NTCDG Textual TUI card browser" loading="lazy">
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="examples" class="block">
+      <div class="section-head">
+        <p class="eyebrow">Hands-On Guides</p>
+        <h2>Examples of Use</h2>
+        <p>Copy-paste workflows for CLI generation, two-pass artist symbol injection, duplex calibration, the web studio, MCP agents, and Python scripts.</p>
+      </div>
+
+      <div class="examples-grid">
+        <article class="example-panel">
+          <h3>1 · Install &amp; Generate a Complete 78-Card Deck (CLI)</h3>
+          <p>Install the package, set your Venice API key, and generate a cohesive 78-card deck (22 Major + 56 Minor Arcana) with checkpointed resume safety.</p>
+          <div class="code-wrap">
+            <pre class="code"><code>git clone https://github.com/maximusmaximus/ntcdg.git
+cd ntcdg
+pip install -e ".[web,mcp]"
+export VENICE_API_KEY="your-venice-api-key"
+
+# Guided interactive wizard for first-time deck makers:
+ntcdg --new
+
+# Or non-interactive full 78-card generation:
+ntcdg --deck --name AstralLoom --cards 78 \
+  --vibe "nocturnal celestial woodcut engraving, indigo &amp; gold leaf" \
+  --deck-prompt "Archetypes for fellow travelers, luminous sacred geometry" \
+  --analyze --generate-images
+
+# Interrupted network? Resume cleanly without duplicating completed stages:
+ntcdg --retry-failed AstralLoom
+ntcdg --deck-stats AstralLoom</code></pre>
+          </div>
+        </article>
+
+        <article class="example-panel">
+          <h3>2 · Two-Pass Artist Symbol Workflow (<code>provide</code> Mode)</h3>
+          <p>Supply your own hand-drawn symbol artwork in <code>symbols.json</code>. Pass 1 composes base cards; Pass 2 layers your reference symbol images via Venice <code>/image/multi-edit</code> while auto-completing missing traditional archetypes in your visual style.</p>
+          <div class="code-wrap">
+            <pre class="code"><code># 1. Audit how your symbols.json maps to canonical Rider-Waite-Smith symbols:
+ntcdg --match-symbols symbols.json
+
+# 2. Run two-pass generation + automatic style-matched symbol completion:
+ntcdg --deck --name BotanicalGift --cards 78 \
+  --symbol-mode provide \
+  --symbols-file my_symbols.json \
+  --complete-symbols \
+  --analyze --generate-images
+
+# 3. Rename a card title later — raw artwork sidecar instantly recomposes the gold frame:
+ntcdg --edit-card BotanicalGift --card-num 1 --field title --value "The Starlight Wanderer"</code></pre>
+          </div>
+        </article>
+
+        <article class="example-panel">
+          <h3>3 · Duplex Printer Calibration, Card Back &amp; Per-Card QR Finalization</h3>
+          <p>Measure your printer's front-to-back shift once with the calibration crosshair sheet, generate a reversible card back, and produce CMYK duplex PDFs with permanent QR codes.</p>
+          <div class="code-wrap">
+            <pre class="code"><code># 1. Print a 2-page crosshair test sheet 2-sided and hold it up to a light:
+ntcdg --calibration-sheet --sheet-size letter --duplex-flip long_edge
+
+# 2. Generate a symmetric card back for the deck:
+ntcdg --set-back AstralLoom \
+  --back-prompt "reversible gilded eight-pointed compass star on deep indigo silk"
+
+# 3. Finalize CMYK duplex PDF + separate front/back press PDFs + booklet + QR backs:
+export NTCDG_PUBLIC_BASE_URL="https://decks.grok.me"
+ntcdg --finalize AstralLoom \
+  --sheet-size letter \
+  --color-mode color \
+  --duplex-flip long_edge \
+  --back-offset-x-mm 0.4 \
+  --back-offset-y-mm -0.2
+
+# 4. List every card's permanent QR URL &amp; bundle all deliverables into a ZIP:
+ntcdg --public-links AstralLoom
+ntcdg --export AstralLoom</code></pre>
+          </div>
+        </article>
+
+        <article class="example-panel">
+          <h3>4 · Run the Multi-User Web App &amp; MCP Workbench (<code>ntcdg-web</code>)</h3>
+          <p>Launch locally in one command for development, or behind Caddy + systemd in production (<code>deploy/Caddyfile</code> &amp; <code>deploy/ntcdg-web.service</code>).</p>
+          <div class="code-wrap">
+            <pre class="code"><code># Local development mode (opens http://127.0.0.1:8000 with interactive API docs at /api/docs):
+NTCDG_WEB_DEV=1 NTCDG_WEB_ALLOW_LOCAL_URL=1 \
+  NTCDG_PUBLIC_BASE_URL="http://127.0.0.1:8000" \
+  ntcdg-web
+
+# Production deployment behind HTTPS reverse proxy (e.g. https://decks.grok.me):
+export NTCDG_WEB_SECRET="$(python3 -c 'import secrets; print(secrets.token_urlsafe(48))')"
+export NTCDG_PUBLIC_BASE_URL="https://decks.grok.me"
+ntcdg-web --host 127.0.0.1 --port 8000 --proxy-headers</code></pre>
+          </div>
+        </article>
+
+        <article id="mcp" class="example-panel">
+          <h3>5 · Connect as an MCP Server (Claude Desktop / Cursor / Antigravity)</h3>
+          <p>Expose all 25+ tarot creation, artist symbol matching, preview, duplex print, and QR resolution tools to any MCP-compatible AI client.</p>
+          <div class="code-wrap">
+            <pre class="code"><code>{
+  "mcpServers": {
+    "ntcdg": {
+      "command": "ntcdg-mcp",
+      "env": {
+        "VENICE_API_KEY": "your-venice-api-key",
+        "NTCDG_PUBLIC_BASE_URL": "https://decks.grok.me"
+      }
+    }
+  }
+}
+
+/* Recommended agent tool flow:
+   1. register_symbols(deck_name="AstralLoom", symbols=[{"name": "crescent moon", "image_path": "..."}])
+   2. match_symbols(symbols_file="generated_decks/symbols/AstralLoom/symbols.json")
+   3. complete_symbols(deck_name="AstralLoom", scope="major")
+   4. preview_style(name="AstralLoom", vibe="celestial woodcut", symbol_mode="provide")
+   5. create_deck(name="AstralLoom", cards=22, symbol_mode="provide")
+   6. finalize_deck(deck_name="AstralLoom", sheet_size="letter", duplex_flip="long_edge", qr_codes=True)
+   7. get_public_links(deck_name="AstralLoom")
+*/</code></pre>
+          </div>
+        </article>
+
+        <article class="example-panel">
+          <h3>6 · Terminal UI (<code>ntcdg-tui</code>) &amp; Python API</h3>
+          <p>Use the keyboard-driven Textual TUI or drive NTCDG programmatically inside your own Python creative pipelines.</p>
+          <div class="code-wrap">
+            <pre class="code"><code># Launch the interactive terminal UI:
+ntcdg-tui</code></pre>
+          </div>
+          <div class="code-wrap" style="margin-top:.75rem">
+            <pre class="code"><code>from ntcdg.finalize import finalize_deck_report
+from ntcdg.overlay import recompose_card
+from ntcdg.services import audit_traditional_coverage, get_deck_summary
+from ntcdg.storage import load_deck, save_deck
+
+summary = get_deck_summary("AstralLoom")
+coverage = audit_traditional_coverage("AstralLoom")
+print(f"{summary['images']}/{summary['total_cards']} cards ready · {coverage['traditional_coverage_percentage']}% canonical symbol coverage")
+
+# Rename card #1 and re-render its Art Deco frame from the preserved raw sidecar:
+cards = load_deck("AstralLoom")
+cards[0].new_title = "The Starlight Wanderer"
+recompose_card(cards[0])
+save_deck(cards, "AstralLoom")
+
+report = finalize_deck_report("AstralLoom", public_base_url="https://decks.grok.me")
+print("Duplex PDF:", report["duplex_pdf"])</code></pre>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>NTCDG — Novel Tarot Card Deck Generator</strong> · MIT License</p>
+    <p>
+      <a href="https://github.com/maximusmaximus/ntcdg">GitHub Repository</a> ·
+      <a href="https://maximusmaximus.github.io/ntcdg/">GitHub Pages Docs</a> ·
+      <a href="https://decks.grok.me">Production Web App (decks.grok.me)</a>
+    </p>
+  </footer>
+
+  <script>
+    document.querySelectorAll(".code-wrap").forEach(function (wrap) {
+      var pre = wrap.querySelector("pre");
+      if (!pre) return;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "copy-btn";
+      btn.textContent = "Copy";
+      btn.addEventListener("click", function () {
+        navigator.clipboard.writeText(pre.innerText).then(function () {
+          btn.textContent = "Copied!";
+          setTimeout(function () { btn.textContent = "Copy"; }, 1600);
+        });
+      });
+      wrap.appendChild(btn);
+    });
+  </script>
+</body>
+</html>

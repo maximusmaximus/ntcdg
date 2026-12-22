@@ -1,310 +1,299 @@
 # NTCDG — Novel Tarot Card Deck Generator
 
-A modular Python tool for generating unique psychedelic/glitch/vortex tarot-style decks with [Venice.ai](https://venice.ai) integration.
+[![CI](https://github.com/maximusmaximus/ntcdg/actions/workflows/ci.yml/badge.svg)](https://github.com/maximusmaximus/ntcdg/actions/workflows/ci.yml)
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Showcase%20%26%20Docs-e6c068?logo=github)](https://maximusmaximus.github.io/ntcdg/)
+[![Live Web App](https://img.shields.io/badge/Live%20App-decks.grok.me-6fd3a0)](https://decks.grok.me)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3a3180)](https://github.com/maximusmaximus/ntcdg)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+A modular Python toolkit, multi-user Web Studio, MCP Server, and Terminal UI for creating one-of-a-kind 78-card tarot decks with [Venice.ai](https://venice.ai) — designed around **decks made to be given away**, with precision duplex-registered print PDFs and a permanent QR code on every card back.
+
+> **📖 GitHub Pages Showcase & Interactive Docs:** **https://maximusmaximus.github.io/ntcdg/**  
+> **🌐 Production Web Studio & Public QR Card Host:** **https://decks.grok.me**
+
+---
+
+## Screenshots & Visual Tour
+
+### Web Studio — Deck Gallery & Gift Philosophy
+
+| Landing Page & Gift-Giving Philosophy | Deck Studio (`compose_card` Art-Deco Framing) |
+| :---: | :---: |
+| ![NTCDG Landing Page](docs/assets/screenshots/01-landing-hero.png) | ![NTCDG Deck Studio](docs/assets/screenshots/02-deck-studio.png) |
+
+### Artist Symbol Wizard & Transparent MCP Workbench
+
+| 5-Step New-Deck & Artist Symbol Wizard | Interactive MCP Workbench (Live Input & Output JSON) |
+| :---: | :---: |
+| ![New Deck Wizard](docs/assets/screenshots/03-new-deck-wizard.png) | ![MCP Workbench](docs/assets/screenshots/04-mcp-workbench.png) |
+
+### Duplex Print Registration & Per-Card QR Publishing
+
+![Duplex Sheet Pair — Obverse Fronts and Mirrored QR Backs](docs/assets/screenshots/06-duplex-sheet-pair.png)
+*Rendered from a single shared slot plan: Page 1 prints 2.75″ × 4.75″ tarot fronts inside 3.0″ × 5.0″ bleed with sub-millimeter crop marks and waste-area `#1`–`#4` pairing numbers; Page 2 mirrors columns horizontally (`long_edge` duplex) so every card's custom QR code aligns directly behind its own front.*
+
+| Print & Share Studio (`decks.grok.me` Vector QR Grid) | Mobile Public QR Card Viewer |
+| :---: | :---: |
+| ![Print and Share QR Grid](docs/assets/screenshots/05-duplex-print-qr.png) | <img src="docs/assets/screenshots/07-mobile-qr-viewer.png" alt="Mobile QR Card Viewer" width="320"> |
+
+### Interactive Terminal UI (`ntcdg-tui`)
+
+![NTCDG Textual Terminal UI](docs/assets/screenshots/08-terminal-tui.svg)
+
+---
 
 ## Features
 
 - **Full 78-card canonical decks** — 22 Major Arcana + 56 Minor Arcana, zero duplicates
-- **Venice.ai text analysis** — titles, descriptions, upright/reversed meanings
-- **Venice.ai image generation** — card artwork with cohesive visual style
-- **User-defined symbols** — provide your own images or let AI generate them cohesively
-- **Multi-page PDF proof sheets** — paginated card thumbnails for review
-- **Interactive review** — select cards to regenerate (text / images / both)
-- **Modern TUI** — browse, edit, and regenerate decks from a terminal UI
-- **Master spreadsheet export** — `.xlsx` with all card data
-- **Progress bars, logging, rate limiting** — production-ready generation pipeline
-- **Web app** — profiles, guided deck creation, a workbench for every MCP tool with live
-  input/output, duplex printing, and a mobile card viewer behind every QR code ([Web App](#web-app))
+- **Two-pass artist symbol pipeline (`provide` mode)** — upload your own drawings of traditional tarot motifs; NTCDG matches them to Rider–Waite–Smith archetypes, fills any gaps in your style, and layers your artwork into cards via Venice `/image/multi-edit`
+- **Raw artwork sidecars & instant frame recomposition** — unframed card art is preserved in `_unframed/` so editing a card's title re-renders the gold Art-Deco border immediately without spending API credits
+- **Venice.ai text, vision & image engine** — pooled HTTP session with `429 Retry-After` and `5xx` exponential backoff, per-call mixed-model cost tracking (`UsageTracker`), and checkpointed partial-card resume
+- **Precision duplex-registered CMYK PDFs** — true `2.75″ × 4.75″` tarot trim with `0.125″` bleed, sheet crop marks, printer drift calibration sheet (`±10 mm`), and card-sized companion booklet
+- **Permanent per-card QR codes** — each printed reverse links to `/c/<deck-slug>/<card-slug>` (or `https://<deck-slug>.decks.grok.me/c/<card-slug>`) with mobile swipe navigation and an in-browser camera scanner
+- **Full Web App + MCP Workbench + Textual TUI** — per-artist profiles with Fernet-encrypted Venice API keys, auto-generated forms for every MCP tool showing exact JSON **Input** and **Output**, event-driven SSE live job logs, and cooperative job cancellation
+
+---
 
 ## Installation
 
 ```bash
 git clone https://github.com/maximusmaximus/ntcdg.git
 cd ntcdg
-pip install -e .
+pip install -e ".[web,mcp]"
 ```
 
-Set your Venice API key:
+Set your Venice API key (for CLI / TUI / MCP use):
 
 ```bash
-export VENICE_API_KEY="sk-..."
+export VENICE_API_KEY="your-venice-api-key"
 ```
 
-## Quick Start
+---
 
-### Generate a deck (CLI)
+## Examples of Use
+
+### 1. Guided Wizard & Full 78-Card Generation (CLI)
 
 ```bash
-ntcdg --deck --name MyPsycheDeck --cards 78 \
-  --analyze --generate-images \
-  --deck-prompt "A cyber-psychedelic journey through digital mysticism"
+# Interactive guided wizard for first-time deck makers:
+ntcdg --new
+
+# Non-interactive 78-card generation with custom vibe & theme:
+ntcdg --deck --name AstralLoom --cards 78 \
+  --vibe "nocturnal celestial woodcut engraving, deep indigo and gold leaf" \
+  --deck-prompt "Archetypes created as personal gifts for fellow travelers" \
+  --analyze --generate-images
+
+# Inspect status, API cost breakdown, or resume after an interrupted connection:
+ntcdg --deck-info AstralLoom
+ntcdg --deck-stats AstralLoom
+ntcdg --retry-failed AstralLoom
 ```
 
-### Launch the TUI
+### 2. Artist Two-Pass Symbol Workflow (`provide` Mode)
+
+Draw a subset of traditional symbols yourself, check archetype coverage, let Venice complete missing symbols in your visual style, and inject your artwork into every card via two-pass generation + `/image/multi-edit`:
+
+```json
+{
+  "style_prompt": "gilded celestial woodcut engraving on deep indigo handmade paper",
+  "symbols": [
+    {"name": "loyal small dog", "description": "A small white hound leaping beside a cliff", "image": "art/hound.png"},
+    {"name": "crescent moon", "description": "Hand-inked golden crescent moon", "image": "art/moon.png"},
+    {"name": "eight-pointed star", "description": "Radiant compass star in gold leaf", "image": "art/star.png"}
+  ]
+}
+```
+
+```bash
+# Match your symbols against canonical traditional tarot archetypes:
+ntcdg --match-symbols my_symbols.json
+
+# Generate the deck in two-pass 'provide' mode, auto-completing missing archetypes:
+ntcdg --deck --name AstralLoom --cards 78 \
+  --symbol-mode provide \
+  --symbols-file my_symbols.json \
+  --complete-symbols \
+  --analyze --generate-images
+
+# Audit traditional symbol coverage across the finished deck:
+ntcdg --deck-coverage AstralLoom
+
+# Rename a card title (instantly recomposes the framed PNG from _unframed/ sidecar):
+ntcdg --edit-card AstralLoom --card-num 1 --field title --value "The Starlight Wanderer"
+```
+
+### 3. Duplex Calibration, Card Back & QR Finalization
+
+```bash
+# 1. Print a 2-page duplex crosshair test sheet 2-sided and measure any back shift in mm:
+ntcdg --calibration-sheet --sheet-size letter --duplex-flip long_edge
+
+# 2. Generate a reversible symmetric card back:
+ntcdg --set-back AstralLoom \
+  --back-prompt "reversible gilded eight-pointed compass star on deep indigo silk"
+
+# 3. Finalize CMYK print PDFs with per-card QR codes pointing to decks.grok.me:
+export NTCDG_PUBLIC_BASE_URL="https://decks.grok.me"
+ntcdg --finalize AstralLoom \
+  --sheet-size letter \
+  --color-mode color \
+  --duplex-flip long_edge \
+  --back-offset-x-mm 0.4 \
+  --back-offset-y-mm -0.2
+
+# 4. Inspect every card's permanent QR URL & export a complete ZIP bundle:
+ntcdg --public-links AstralLoom
+ntcdg --export AstralLoom
+```
+
+### 4. Multi-User Web App & MCP Workbench (`ntcdg-web`)
+
+```bash
+# Local development (opens http://127.0.0.1:8000, API docs at /api/docs):
+NTCDG_WEB_DEV=1 NTCDG_WEB_ALLOW_LOCAL_URL=1 \
+  NTCDG_PUBLIC_BASE_URL="http://127.0.0.1:8000" \
+  ntcdg-web
+
+# Production server behind HTTPS reverse proxy:
+export NTCDG_WEB_SECRET="$(python3 -c 'import secrets; print(secrets.token_urlsafe(48))')"
+export NTCDG_PUBLIC_BASE_URL="https://decks.grok.me"
+ntcdg-web --host 127.0.0.1 --port 8000 --proxy-headers
+```
+
+### 5. MCP Server Integration (`ntcdg-mcp`)
+
+Add `ntcdg-mcp` to Claude Desktop, Cursor, or Antigravity (`mcp.json` / `claude_desktop_config.json`):
+
+```json
+{
+  "mcpServers": {
+    "ntcdg": {
+      "command": "ntcdg-mcp",
+      "env": {
+        "VENICE_API_KEY": "your-venice-api-key",
+        "NTCDG_PUBLIC_BASE_URL": "https://decks.grok.me"
+      }
+    }
+  }
+}
+```
+
+Typical agent tool sequence:
+1. `suggest_deck` / `estimate_cost` — plan aesthetic & API budget
+2. `register_symbols` → `match_symbols` → `complete_symbols` — register artist symbol drawings and fill missing traditional motifs
+3. `preview_style` — render 3 sample cards (`The Fool`, `Ace of Cups`, `The Star`) for approval before committing to 78 cards
+4. `create_deck` (or `retry_failed` / `generate_single_card` / `edit_card`) — generate and refine the deck
+5. `generate_back` → `duplex_calibration` → `finalize_deck` → `get_public_links` — produce registered duplex PDFs and public QR URLs
+
+### 6. Terminal UI (`ntcdg-tui`) & Python API
 
 ```bash
 ntcdg-tui
 ```
 
-### Other commands
+```python
+from ntcdg.finalize import finalize_deck_report
+from ntcdg.overlay import recompose_card
+from ntcdg.services import audit_traditional_coverage, get_deck_summary
+from ntcdg.storage import load_deck, save_deck
 
-```bash
-ntcdg --list-decks                    # List all generated decks
-ntcdg --deck-info MyPsycheDeck        # Show deck details
-ntcdg --review-existing MyPsycheDeck  # Interactive review + regeneration
+summary = get_deck_summary("AstralLoom")
+coverage = audit_traditional_coverage("AstralLoom")
+print(summary["ready_to_finalize"], coverage["traditional_coverage_percentage"])
+
+cards = load_deck("AstralLoom")
+cards[0].new_title = "The Starlight Wanderer"
+recompose_card(cards[0])
+save_deck(cards, "AstralLoom")
+
+report = finalize_deck_report("AstralLoom", public_base_url="https://decks.grok.me")
+print(report["duplex_pdf"], report["qr"]["deck_slug"])
 ```
 
-## Symbol System
+---
 
-NTCDG supports two modes for the recurring symbols that appear across your deck:
+## Duplex Printing & QR Reference
 
-### Generate Mode (default)
-
-AI generates all symbol artwork **before** card generation begins, using a shared style prompt so every symbol has a cohesive visual identity.
-
-```bash
-ntcdg --deck --name MyDeck --cards 78 \
-  --symbols-file symbols.json \
-  --analyze --generate-images
-```
-
-### Provide Mode
-
-Supply your own images for each symbol. The system generates base cards then uses Venice's Edit API to inject your art style.
-
-```bash
-ntcdg --deck --name MyDeck --cards 78 \
-  --symbol-mode provide \
-  --symbols-file my_symbols.json \
-  --analyze --generate-images
-```
-
-### symbols.json format
-
-```json
-{
-  "style_prompt": "psychedelic neon glitch vortex art, intricate linework",
-  "symbols": [
-    {"name": "loyal small dog", "description": "A small loyal dog gazing upward"},
-    {"name": "crescent moon", "description": "A luminous crescent moon", "image": "assets/moon.png"}
-  ]
-}
-```
-
-- `style_prompt` — shared visual style for AI-generated symbols
-- `symbols[].name` — symbol name (used in card prompts)
-- `symbols[].description` — detailed description for image generation
-- `symbols[].image` — (optional) path to your own image; required in `provide` mode
-
-An example `symbols.json` is included in the repo.
-
-All of a deck's symbol images and manifests live in `generated_decks/symbols/<deck>/`
-(artist uploads via `register_symbols`, AI-completed traditional symbols, and
-cohesive generated symbols). Registering symbols again **merges** with earlier
-batches (same name = replaced); pass `replace=True` to start over.
-
-## Reliability
-
-- **Checkpointing & resume** — the deck is saved after every card. If a run is
-  interrupted, `ntcdg --retry-failed MyDeck` (or the MCP `retry_failed` tool)
-  resumes to the originally requested size and never duplicates cards.
-- **Safe metadata** — saving a deck merges into the index instead of overwriting,
-  so vibe, theme, back image and usage stats are preserved; writes are atomic and
-  locked for concurrent callers.
-- **Safe names** — deck names must match `^[A-Za-z0-9_-]{1,100}$` (no path tricks),
-  and deleting/bundling a deck only touches files that belong to exactly that deck.
-- **No silent overwrites** — MCP `create_deck` refuses to replace an existing deck
-  unless `overwrite=True`.
-- **Failures are reported** — failed symbol generations are listed separately
-  (`failed_symbols`), and `finalize_deck` returns `success`, the exact output files
-  and the validation errors/warnings.
-
-## Duplex Printing & QR Codes
-
-`ntcdg --finalize MyDeck` (or the MCP `finalize_deck` tool) writes, from **one
-shared slot plan**, so every back is printed directly behind its own front:
+`ntcdg --finalize MyDeck` (or MCP `finalize_deck`) renders all print outputs from **one shared slot plan**:
 
 | File | Use |
 |------|-----|
-| `MyDeck_DUPLEX_<sheet>_<color>_<flip>.pdf` | **Print this 2-sided** — pages alternate front, back, front, back |
+| `MyDeck_DUPLEX_<sheet>_<color>_<flip>.pdf` | **Print 2-sided** — pages alternate front, back, front, back |
 | `MyDeck_PRINT_<sheet>_<color>.pdf` | Fronts only (for print shops) |
-| `MyDeck_BACKS_<sheet>_<color>_<flip>.pdf` | Backs only, same registration |
-| `MyDeck_BOOKLET.pdf` | Card-sized companion booklet |
+| `MyDeck_BACKS_<sheet>_<color>_<flip>.pdf` | Backs only, identical registration |
+| `MyDeck_BOOKLET.pdf` | Card-sized companion booklet of meanings |
 
-- **Flip edge** — `--duplex-flip long_edge` (default; flip like a book page) mirrors
-  backs left↔right; `short_edge` (flip like a calendar) mirrors top↔bottom and rotates
-  the back art 180° so a cut card still reads upright when turned over.
-- **Registration never shifts** — a partial last sheet puts each back in the mirrored
-  cell, and a missing/corrupt image becomes a placeholder instead of moving later cards.
-- **Calibration** — `ntcdg --calibration-sheet --sheet-size letter --duplex-flip long_edge`
-  (MCP `duplex_calibration`) prints crosshairs on both sides. Hold it to a light, measure
-  any shift and pass it as `--back-offset-x-mm` / `--back-offset-y-mm` (±10 mm).
-- **Pairing check** — tiny `#12` slot labels sit in the waste area outside the trim on
-  both sides. Nothing that identifies a card is printed inside the trim on the back, so
-  backs stay indistinguishable for readings.
-- **No back art?** A symmetric default back is generated.
-
-### Per-card QR codes
-
-Each back carries a QR code that opens that card's public page (image + meaning).
-Configure the public site once:
+### Public QR URL Modes
 
 ```bash
-export NTCDG_PUBLIC_BASE_URL="https://tarot.example.com"   # path mode
-# -> https://tarot.example.com/c/<deck-slug>/<card-slug>
+# Path mode -> https://decks.grok.me/c/<deck-slug>/<card-slug>
+export NTCDG_PUBLIC_BASE_URL="https://decks.grok.me"
 
-export NTCDG_PUBLIC_BASE_URL="https://{deck}.example.com"  # one subdomain per deck
-# -> https://<deck-slug>.example.com/c/<card-slug>
-
-# or compose it:
-export NTCDG_PUBLIC_ROOT_DOMAIN=example.com NTCDG_PUBLIC_SUBDOMAIN=tarot  # NTCDG_PUBLIC_SCHEME=https
+# Per-deck subdomain mode -> https://<deck-slug>.decks.grok.me/c/<card-slug>
+export NTCDG_PUBLIC_BASE_URL="https://{deck}.decks.grok.me"
 ```
 
-- Deck slugs look like `moon-garden-k7m2qx` (random suffix, DNS-safe); card slugs like
-  `01-the-fool` (position + canonical title, so renaming a card never breaks a printed code).
-- The base URL is **baked into the deck on first finalize**; reprints always produce the
-  same codes. Changing it needs `--rebase-url` / `rebase_url=True` (old cards keep the old URL).
-- Localhost, private IPs, credentials, queries and fragments are refused — printed codes live forever.
-- No URL configured → the deck still prints (no QR) and the report explains why. `--no-qr` disables them.
-- `ntcdg --public-links MyDeck` / MCP `get_public_links` lists every card's URL;
-  MCP `get_card_by_slug` resolves a scanned code (published decks only) with prev/next slugs.
+- Deck slugs look like `astral-loom-k7m2qx` (random DNS-safe suffix); card slugs look like `01-the-fool` (position + canonical title, so renaming a card never breaks printed QR codes).
+- The public base URL is **baked into the deck on first finalize** so reprints always generate identical QR codes (pass `--rebase-url` / `rebase_url=True` to intentionally migrate).
+- Localhost, private IPs, credentials, query strings, and fragments are rejected outside dev mode (`NTCDG_WEB_ALLOW_LOCAL_URL=1`).
 
-## Web App
-
-A multi-user website for the whole workflow: artists create a profile, add their own
-Venice key, build a deck step by step, watch generation live, print duplex sheets — and
-the people they give the cards to scan the back and read their card on their phone.
-
-- **Guided pages** — landing page and philosophy, sign-up/login, dashboard, a new-deck
-  wizard (plan → your own symbols → style preview → create), a deck page (cards, card back,
-  retries, stats, clone, delete), per-card editing, and a print & share page (calibration,
-  finalize, downloads, public links with QR previews).
-- **Workbench** — every MCP tool with a form generated from its signature and docstring.
-  Each run shows the exact **input** sent and the **output** returned; slow tools run as
-  background jobs with a live event feed, log and image gallery (Server-Sent Events, with a
-  polling fallback). A test fails if a new MCP tool is not wired into the web app.
-- **Public card viewer** — `/c/<deck-slug>/<card-slug>` (or `https://<deck-slug>.<root>/c/<card-slug>`
-  in subdomain mode) shows the card image and its sections (upright, reversed, description,
-  symbols). Swipe, use ← → or the buttons to move through the deck (wrapping), or tap
-  **Scan another card**. Works without JavaScript; only *published* (finalized) decks resolve.
-
-### Install & run
-
-```bash
-pip install -e ".[web]"
-export NTCDG_WEB_SECRET="$(python -c 'import secrets; print(secrets.token_urlsafe(48))')"
-export NTCDG_PUBLIC_BASE_URL="https://tarot.example.com"   # what printed QR codes point to
-ntcdg-web --host 127.0.0.1 --port 8000 --proxy-headers
-# or: uvicorn --factory ntcdg.web.app:create_app --host 127.0.0.1 --port 8000 --proxy-headers
-```
-
-Local development (throwaway secret, cookies over plain HTTP):
-
-```bash
-NTCDG_WEB_DEV=1 ntcdg-web          # then open http://127.0.0.1:8000
-```
+### Web Environment Variables
 
 | Variable | Meaning |
 |----------|---------|
-| `NTCDG_WEB_SECRET` | **Required** (unless dev). Signs sessions and encrypts stored Venice keys — keep it stable and secret; changing it logs everyone out and users must re-enter their keys. |
-| `NTCDG_WEB_DEV` | `1` = development mode: random secret if none, non-secure cookies, API docs at `/api/docs`. |
-| `NTCDG_WEB_DB` | SQLite path (default `<OUTPUT_DIR>/web.sqlite3`). |
-| `NTCDG_WEB_MAX_UPLOAD_MB` | Upload size limit per file (default 15). |
-| `NTCDG_WEB_WORKERS` | Background job threads (default 4). |
-| `NTCDG_WEB_ALLOW_LOCAL_URL` | Dev only: allow a localhost/LAN `NTCDG_PUBLIC_BASE_URL` for testing QR codes. |
-| `NTCDG_PUBLIC_*` | Public base URL for QR codes (see above). The web app **always** uses this configured URL, never the request's Host header. |
+| `NTCDG_WEB_SECRET` | **Required** (unless dev). Signs sessions and Fernet-encrypts stored Venice keys. |
+| `NTCDG_WEB_DEV` | `1` = development mode: ephemeral secret if unset, HTTP cookies, OpenAPI docs at `/api/docs`. |
+| `NTCDG_WEB_DB` | SQLite path (default `<OUTPUT_DIR>/web.sqlite3`, WAL mode enabled). |
+| `NTCDG_WEB_MAX_UPLOAD_MB` | Upload size limit per file (default `15`). |
+| `NTCDG_WEB_WORKERS` | Background job threads (default `4`). |
+| `NTCDG_WEB_ALLOW_LOCAL_URL` | Dev only: allow localhost/LAN `NTCDG_PUBLIC_BASE_URL` for testing QR codes. |
+| `NTCDG_PUBLIC_*` | Public base URL for printed QR codes (`NTCDG_PUBLIC_BASE_URL`, or `NTCDG_PUBLIC_ROOT_DOMAIN` + `NTCDG_PUBLIC_SUBDOMAIN`). |
 
-### Security model
-
-- Passwords are hashed with scrypt; sessions are signed, `HttpOnly`, `SameSite=Lax` and
-  `Secure` outside dev mode. Every state-changing request needs a CSRF token; failed logins
-  are rate limited per username + IP.
-- Each user's Venice key is stored Fernet-encrypted and only its last 4 characters are ever
-  shown. Users without a key **cannot** fall back to the server's `VENICE_API_KEY`.
-- Decks are stored as `<username>__<deck>` and every route checks ownership; public slugs are
-  derived from the short deck name, so usernames never appear in printed URLs.
-- Path inputs accept only the user's own uploads (`upload:<id>`, images are verified) or their
-  registered symbol sets; outputs are rewritten to authenticated download URLs, never server paths.
-- One generation job per user at a time; jobs are owner-only and survive in history across
-  restarts (unfinished jobs are marked *interrupted*).
-
-### Deployment notes
-
-- Serve it **behind HTTPS** (the camera scanner and secure cookies require it). Put a reverse
-  proxy (Caddy, nginx, …) in front, pass the original `Host` header and `X-Forwarded-Proto`,
-  and run with `--proxy-headers`.
-- **Subdomain mode** (`NTCDG_PUBLIC_BASE_URL="https://{deck}.example.com"`) needs a wildcard DNS
-  record (`*.example.com`) and a wildcard TLS certificate pointing at the same app; the app
-  recognises the deck from the Host header.
-- Data lives in `generated_decks/` under the server's **working directory** (decks, images,
-  PDFs, `web_uploads/`, and the SQLite DB unless `NTCDG_WEB_DB` is set): start the server from a
-  directory on a persistent volume and back it up. Run a single process (jobs run in-process threads).
+---
 
 ## Project Structure
 
 ```
 ntcdg/
+├── docs/                 # GitHub Pages showcase & documentation (https://maximusmaximus.github.io/ntcdg/)
+│   ├── index.html        # Static showcase, visual walkthrough & copyable usage examples
+│   ├── style.css         # Dark-indigo & gold responsive stylesheet
+│   └── assets/           # Logo & live screenshots (Web Studio, Workbench, Duplex PDF, QR Viewer, TUI)
+├── deploy/               # Production deployment templates for https://decks.grok.me
+│   ├── Caddyfile         # Caddy v2 TLS & unbuffered SSE reverse proxy
+│   ├── ntcdg-web.service # Hardened systemd unit
+│   └── .env.production.example
 ├── src/ntcdg/
-│   ├── models.py         # Card dataclass (including canonical_title + raw_image_path)
-│   ├── config.py         # Dynamic Config paths, model registries, retry logic
-│   ├── runtime.py        # Scoped Venice key, event sink, usage tracker & job cancel
-│   ├── storage.py        # Deck load/save, per-deck locks, history, spreadsheet
-│   ├── services.py       # Shared deck summary + traditional coverage domain services
-│   ├── symbols.py        # Traditional symbol registry, artist symbols, completion
-│   ├── data/             # Bundled static data (traditional_symbols.json)
-│   ├── style.py          # Vision/text style extraction + card prompt refinement
-│   ├── overlay.py        # Framed card composition, sidecars, title wrapping
+│   ├── models.py         # Card dataclass (canonical_title, custom display title, raw_image_path)
+│   ├── config.py         # Dynamic Config paths, model registries, retry status codes
+│   ├── runtime.py        # Scoped Venice key, event sink, usage tracker & cooperative job cancel
+│   ├── storage.py        # Atomic deck I/O, per-deck locks, history, master .xlsx export
+│   ├── services.py       # Shared deck summary & traditional coverage domain services
+│   ├── symbols.py        # Traditional symbol registry, artist symbol matching & completion
+│   ├── data/             # Canonical traditional_symbols.json table
+│   ├── style.py          # Vision/text style extraction & per-card prompt refinement
+│   ├── overlay.py        # Art-Deco card framing, _unframed/ sidecars & 2-line title fitting
 │   ├── usage.py          # Per-call Venice API usage tracking & cost estimation
-│   ├── venice.py         # Venice API (text, image generate, edit, multi-edit)
-│   ├── generator.py      # Deck generation, checkpoints, proof sheets, review
-│   ├── finalize.py       # Validation, print geometry, booklet, finalize report
-│   ├── duplex.py         # Duplex slot plan, registered backs, QR, calibration
-│   ├── public.py         # Public slugs, base-URL config, card URLs
-│   ├── mcp_server.py     # MCP tools
-│   ├── cli.py            # CLI entry point
-│   ├── tui.py            # Textual TUI
-│   └── web/              # Web app (FastAPI + Jinja2 + vanilla JS), `ntcdg-web`
-│       ├── app.py        # App factory, security headers, entry point
-│       ├── settings.py   # NTCDG_WEB_* configuration
-│       ├── auth.py       # scrypt passwords, encrypted keys, CSRF, rate limit
-│       ├── db.py         # SQLite: users, uploads, job history
-│       ├── namespace.py  # Per-user deck names (username__deck)
-│       ├── files.py      # Uploads, owned-file serving, output sanitising, QR SVG
-│       ├── tools.py      # Workbench registry: every MCP tool + safe input mapping
-│       ├── jobs.py       # Background jobs with live events/log
-│       ├── pages.py      # HTML pages (accounts, dashboard, decks, workbench)
-│       ├── api.py        # Tool API, SSE job stream, uploads, downloads
-│       ├── public_views.py  # Public card viewer (path + subdomain modes)
-│       ├── templates/    # Jinja2 templates
-│       └── static/       # app.css, app.js, viewer.js, scanner.js, logo.svg
-├── tests/                # pytest suite (duplex, public URLs, web app, workflow edge cases, ...)
-├── symbols.json          # Example symbol definitions
-└── pyproject.toml        # Package config + console scripts
+│   ├── venice.py         # Pooled Venice HTTP client (chat, image generate, edit, multi-edit)
+│   ├── generator.py      # Checkpointed deck generation, proof sheets & interactive review
+│   ├── finalize.py       # Completeness validation, CMYK conversion, booklet & finalize report
+│   ├── duplex.py         # Shared slot plan, mirrored QR backs & printer calibration sheet
+│   ├── public.py         # DNS-safe slugs, immutable baked base URLs & card URL builder
+│   ├── mcp_server.py     # FastMCP server (`ntcdg-mcp`)
+│   ├── cli.py            # CLI entry point (`ntcdg`)
+│   ├── tui.py            # Textual Terminal UI (`ntcdg-tui`)
+│   └── web/              # Multi-user FastAPI Web App (`ntcdg-web`)
+├── tests/                # 440+ unit, edge-case, headless TUI, web & strict mypy gate tests
+├── symbols.json          # Example symbol manifest
+└── pyproject.toml        # Package metadata, optional extras & strict ruff/mypy configuration
 ```
-
-## Dependencies
-
-All dependencies are managed via `pyproject.toml`. Install with `pip install -e .`:
-
-| Package | Purpose |
-|---------|---------|
-| `requests` | Venice.ai API calls |
-| `pandas` + `openpyxl` | Spreadsheet export |
-| `reportlab` | PDF proof sheets |
-| `tqdm` | Progress bars |
-| `textual` | TUI |
-| `Pillow` | Card framing, image validation, CMYK conversion & thumbnails |
-
-Dev dependencies (`pip install -e ".[dev]"`): `pytest`, `ruff`, `mypy`, `httpx`
-
-Web app (`pip install -e ".[web]"`): `fastapi`, `uvicorn`, `jinja2`, `python-multipart`,
-`itsdangerous`, `cryptography`
 
 ## Production Deployment (`decks.grok.me`)
 
 Ready-to-use reverse-proxy, systemd, and environment templates for `https://decks.grok.me` live in [`deploy/`](deploy/):
 
-- `deploy/.env.production.example` — production environment (`NTCDG_PUBLIC_BASE_URL=https://decks.grok.me` for `/c/<deck-slug>/<card-slug>` QR URLs, or `https://{deck}.decks.grok.me` for per-deck subdomains, plus `NTCDG_COOKIE_SECURE=1` and `NTCDG_WEB_SECRET`).
+- `deploy/.env.production.example` — production environment (`NTCDG_PUBLIC_BASE_URL=https://decks.grok.me` or `https://{deck}.decks.grok.me`, `NTCDG_COOKIE_SECURE=1`, and `NTCDG_WEB_SECRET`).
 - `deploy/ntcdg-web.service` — hardened systemd service running `ntcdg-web --host 127.0.0.1 --port 8000 --proxy-headers`.
 - `deploy/Caddyfile` — Caddy v2 TLS termination for `decks.grok.me` with `flush_interval -1` on `/jobs/*/events` so live Server-Sent Events stream without buffering.
 
@@ -312,10 +301,10 @@ Ready-to-use reverse-proxy, systemd, and environment templates for `https://deck
 
 ```bash
 pip install -e ".[dev,web]"
+ruff check src/ tests/
+mypy src/ntcdg
 pytest
 ```
-
-The web tests are skipped automatically if the `web` extra is not installed.
 
 ## License
 
@@ -323,4 +312,4 @@ MIT
 
 ---
 
-Built with ❤️ for creative tarot deck prototyping.
+Built with ❤️ for creative tarot deck makers — and the people they give their cards to.
