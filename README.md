@@ -9,6 +9,7 @@
 A modular Python toolkit, multi-user Web Studio, MCP Server, and Terminal UI for creating one-of-a-kind 78-card tarot decks with [Venice.ai](https://venice.ai) — designed around **decks made to be given away**, with precision duplex-registered print PDFs and a permanent QR code on every card back.
 
 > **📖 GitHub Pages Showcase & Interactive Docs:** **https://maximusmaximus.github.io/ntcdg/**  
+> **✦ Try the Interactive Swipeable 8-Card & 3D QR Reader Demo:** **https://maximusmaximus.github.io/ntcdg/#live-demo**  
 > **🌐 Production Web Studio & Public QR Card Host:** **https://decks.grok.me**
 
 ---
