@@ -18,6 +18,7 @@
       <span>NTCDG</span>
     </a>
     <nav class="topnav" aria-label="Primary">
+      <a href="#live-demo">Interactive Demo</a>
       <a href="#philosophy">Philosophy</a>
       <a href="#screenshots">Screenshots</a>
       <a href="#duplex">Duplex &amp; QR</a>
@@ -46,9 +47,9 @@
           <span class="pill">FastAPI Web Studio + MCP Workbench + Textual TUI</span>
         </div>
         <div class="btn-row">
-          <a class="btn" href="https://github.com/maximusmaximus/ntcdg" target="_blank" rel="noopener">View on GitHub</a>
+          <a class="btn" href="#live-demo">✦ Try Interactive 8-Card Reader</a>
           <a class="btn ghost" href="https://decks.grok.me" target="_blank" rel="noopener">Open decks.grok.me ↗</a>
-          <a class="btn ghost" href="#examples">Jump to Examples</a>
+          <a class="btn ghost" href="https://github.com/maximusmaximus/ntcdg" target="_blank" rel="noopener">View on GitHub</a>
         </div>
       </div>
       <div class="hero-frame">
@@ -64,6 +65,102 @@
         private page (<code>https://decks.grok.me/c/&lt;deck-slug&gt;/&lt;card-slug&gt;</code>) with its artwork,
         woven symbols, and upright &amp; reversed meanings. They can swipe through the rest of the deck or scan a friend's card.
       </p>
+    </section>
+
+    <section id="live-demo" class="block">
+      <div class="section-head">
+        <p class="eyebrow">Live Sample Deck · Astral Loom</p>
+        <h2>Interactive 8-Card Reader &amp; Scannable QR Demo</h2>
+        <p>
+          Swipe left or right, use keyboard <code>←</code> / <code>→</code>, draw a random gift card, toggle Upright vs. Reversed,
+          or flip any card over to reveal its printed reverse — with a <strong>real scannable QR code</strong> you can test with your phone camera right now.
+        </p>
+      </div>
+
+      <div class="demo-shell" data-demo-reader>
+        <div class="demo-toolbar">
+          <div class="demo-deck-badge">
+            <img src="assets/logo.svg" alt="" width="24" height="24">
+            <span>Astral Loom · Major Arcana Sample</span>
+          </div>
+          <div class="demo-controls">
+            <button type="button" class="ctrl-btn primary" data-draw>✦ Draw a Gift Card</button>
+            <button type="button" class="ctrl-btn" data-flip aria-pressed="false">↻ Flip to QR Back</button>
+            <button type="button" class="ctrl-btn" data-orient aria-pressed="false">☀ Upright</button>
+            <button type="button" class="ctrl-btn" data-share>🔗 Copy Gift Link</button>
+          </div>
+        </div>
+
+        <div class="demo-grid">
+          <div class="stage-col">
+            <div class="flip-stage" data-stage title="Click card to flip between front art and printed QR back">
+              <div class="flip-inner" data-flip-inner>
+                <div class="flip-face flip-front">
+                  <img class="card-front-img" data-card-front src="assets/cards/01-the-fool.webp" alt="The Starlight Wanderer" width="576" height="960">
+                </div>
+                <div class="flip-face flip-back">
+                  <img class="card-back-bg" src="assets/cards/card-back.webp" alt="Astral Loom card back" width="576" height="960">
+                  <div class="qr-badge">
+                    <img data-card-qr src="assets/cards/qr-01-the-fool.svg" alt="QR code for The Starlight Wanderer" width="108" height="108">
+                    <span class="qr-caption">Scan Card</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="stage-nav" aria-label="Sample deck navigation">
+              <button type="button" class="ctrl-btn" data-prev aria-label="Previous card">← Prev</button>
+              <span class="stage-counter" data-counter>1 / 8</span>
+              <button type="button" class="ctrl-btn" data-next aria-label="Next card">Next →</button>
+            </div>
+            <p class="stage-hint">Tap the card (or press <code>F</code>) to flip · Swipe or use <code>←</code> <code>→</code></p>
+          </div>
+
+          <div class="reading-col" aria-live="polite">
+            <h3 data-title>The Starlight Wanderer</h3>
+            <div class="chip-list">
+              <span class="chip-badge" data-chip-num>Arcana 0</span>
+              <span class="chip-badge">Major Arcana</span>
+              <span class="chip-badge" data-chip-canon>traditionally The Fool</span>
+              <span class="chip-badge orient" data-chip-orient>Upright Reading</span>
+            </div>
+
+            <p class="reading-motto">
+              “This card was made to be given away. Its energy is yours alone — read what it holds for you, in your own time.”
+            </p>
+
+            <div class="reader-sections">
+              <details class="reader-sec is-active-reading" data-sec-upright open>
+                <summary>Upright</summary>
+                <p data-upright>Begin before every map is drawn. Trust curiosity, unguarded wonder, and the threshold opening directly under your feet.</p>
+              </details>
+              <details class="reader-sec" data-sec-reversed open>
+                <summary>Reversed</summary>
+                <p data-reversed>Hesitation at the cliff edge, over-planning away the magic, or leaping strictly to escape stillness.</p>
+              </details>
+              <details class="reader-sec" open>
+                <summary>What the card shows</summary>
+                <p data-description>A cloaked traveler steps onto a crystalline cliff beneath an eight-pointed portal sun while a small white hound leaps beside their heels.</p>
+              </details>
+              <details class="reader-sec" open>
+                <summary>Woven Symbols</summary>
+                <ul class="chip-list" data-symbols>
+                  <li>loyal small dog</li>
+                  <li>cliff edge</li>
+                  <li>eight-pointed sun</li>
+                  <li>traveler staff</li>
+                </ul>
+              </details>
+            </div>
+
+            <div class="slug-bar">
+              Printed card QR format on production: <code data-prod-slug>https://decks.grok.me/c/astral-loom-k7m2qx/01-the-fool</code>
+            </div>
+          </div>
+        </div>
+
+        <div class="reader-strip" data-strip aria-label="Jump to any of the 8 sample cards"></div>
+      </div>
     </section>
 
     <section class="block">
@@ -350,22 +447,6 @@ print("Duplex PDF:", report["duplex_pdf"])</code></pre>
     </p>
   </footer>
 
-  <script>
-    document.querySelectorAll(".code-wrap").forEach(function (wrap) {
-      var pre = wrap.querySelector("pre");
-      if (!pre) return;
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "copy-btn";
-      btn.textContent = "Copy";
-      btn.addEventListener("click", function () {
-        navigator.clipboard.writeText(pre.innerText).then(function () {
-          btn.textContent = "Copied!";
-          setTimeout(function () { btn.textContent = "Copy"; }, 1600);
-        });
-      });
-      wrap.appendChild(btn);
-    });
-  </script>
+  <script src="demo.js" defer></script>
 </body>
 </html>
